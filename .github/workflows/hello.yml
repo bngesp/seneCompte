@@ -1,4 +1,4 @@
-name: Hello World
+name: SeneCompte CI/CD
 
 # Se déclenche à chaque push sur le dépôt (et manuellement depuis l'onglet Actions)
 on:
@@ -6,10 +6,10 @@ on:
   workflow_dispatch:
 
 jobs:
-  dire-bonjour:
+  build:
     # Utilise une machine virtuelle Linux légère
     runs-on: ubuntu-latest
 
     steps:
-      - name: Afficher Hello World
-        run: echo "Hello World !"
+      - name: build
+        run: ./mvnw -B clean compile
