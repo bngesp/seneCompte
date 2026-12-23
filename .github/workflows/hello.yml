@@ -12,4 +12,4 @@ jobs:
 
     steps:
       - name: build
-        run: ./mvnw -B clean compile
+        run: mvn -B clean compile
