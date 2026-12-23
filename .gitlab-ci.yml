@@ -1,0 +1,8 @@
+stages:
+  - hello-world
+
+
+say-hello:
+  stage: hello-world
+  script:
+    - echo "Hello World !"
