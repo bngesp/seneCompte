@@ -1,8 +1,27 @@
 stages:
   - hello-world
+  - build
+  - test
 
 
 say-hello:
   stage: hello-world
   script:
     - echo "Hello World !"
+
+
+build:
+  stage: build
+  image: maven:3.9.4-eclipse-temurin-21-alpine
+  script:
+    - mvn clean package -DskipTests
+  artifacts:
+    paths:
+      - target/*.jar
+    expire_in: 1 week
+
+test:
+  stage: test
+  image: maven:3.9.4-eclipse-temurin-21-alpine
+  script:
+    - mvn clean test
